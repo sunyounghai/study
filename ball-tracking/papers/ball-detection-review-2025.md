@@ -54,4 +54,15 @@
 
 - Burić, Pobar & Ivasic-Kos (2018a)
     - 핸드볼 공 탐지, Mask R-CNN vs YOLOv2
-    -  한 종목, 구버전 모델, 실시간 용도에서 YOLO 선호
+    - 한 종목, 구버전 모델, 실시간 용도에서 YOLO 선호
+
+- Burić, Pobar & Ivašić-Kos (2018b)
+    - 핸드볼 영상에서 객체 탐지 방법 평가 (행동 인식 맥락, 2018a와 같은 저자)
+    - Mask R-CNN, YOLO, MOG(Mixture of Gaussians, 전통 배경 제거 기법) 비교 
+    - 빠른 움직임, 다양한 배경 문제에 대응 시도
+
+- Badami et al. (2018)
+    - 축구 영상 분석 연구 리뷰
+    - 선수 몸 부위와 공을 탐지해 포즈, 액션, 이벤트 식별
+    - 사람 심판의 한계와 논란을 줄이기 위한 자동 심판 시스템 제안
+    - HOG(Histogram of Oriented Gradients) 등 전통 CV 기법 사용
