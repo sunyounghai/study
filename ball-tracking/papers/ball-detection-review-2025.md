@@ -97,3 +97,9 @@
     - 크리켓 샷 분류, CNN 및 전이학습 사용, 비실시간
     - VGG-19(사전 학습)로 샷 유형 분류, 전이학습 모델의 효과를 강조
     - 평가: Precision, Recall, confusion matrix (증강, 전처리한 샷 이미지 데이터셋)
+
+- Şah & Direkoğlu (2023)
+    - 필드 스포츠 선수 탐지 방법 비교 리뷰 논문, 필드 하키 데이터셋 2개 사용
+    - 전통 기법(HOG, SVM, HD) + 이미지 표현(gray, RGB, SIM, PSIM)별 CNN + 전이학습 딥 네트워크(Faster R-CNN, SSD, YOLO) 비교
+    - 평가: precision, recall, F-measure (일관된 설정, 가림 및 겹침 비율 고려)
+    - 결과: 저해상도 영상에서는 전통 기법과 SIM·PSIM 입력 CNN이 딥 네트워크보다 선호됨
