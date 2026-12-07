@@ -103,3 +103,18 @@
     - 전통 기법(HOG, SVM, HD) + 이미지 표현(gray, RGB, SIM, PSIM)별 CNN + 전이학습 딥 네트워크(Faster R-CNN, SSD, YOLO) 비교
     - 평가: precision, recall, F-measure (일관된 설정, 가림 및 겹침 비율 고려)
     - 결과: 저해상도 영상에서는 전통 기법과 SIM·PSIM 입력 CNN이 딥 네트워크보다 선호됨
+
+- Akan & Varlı (2023)
+    - 축구 영상 분석에서의 딥러닝 리뷰, 실시간 이벤트 탐지를 위한 선수와 공 추적 포함
+    - 전통 기법(blob 기반, 특징 기반)과 딥러닝 비교: 딥러닝이 고수준 의미 정보 포착에 우월
+    - 결론: CNN, RNN 등 딥러닝이 전통 기법의 단점을 극복하고 효율성과 적응력이 더 좋음
+
+- Yang et al. (2024a)
+    - 축구 선수 탐지 및 추적 발전 동향 리뷰, 자동 축구 영상 분석 수요 증가 강조
+    - 전통적 방법과 MOT 기반 현대적 접근법 검토
+    - 평가 지표: 탐지 정확도, MOTA(multi-object tracking accuracy), HOTA(high-order tracking accuracy)
+
+- Markappa, O’Leary & Lynch (2024)
+    - 축구 객체(선수, 심판, 공) 탐지에서 여러 YOLO 모델 및 버전 비교 평가
+    - 데이터: SoccerNet (Giancola et al., 2018)
+    - 여러 Precision 지표와 에폭에 걸친 학습 및 평가 결과, YOLOv8와 YOLOv9의 성능이 우수 (평가한 버전들 간 비교)
