@@ -22,7 +22,11 @@ IoU는 두 박스가 겹치지 않으면 서로 얼마나 떨어져 있는지와
 Confidence Score는 모델이 예측한 결과에 부여하는 점수로, 보통 0~1 사이의 값을 가진다. 값이 높을수록 모델이 해당 예측을 더 확신한다는 의미이다. 다만 점수가 의미하는 것은 모델마다 다르다. 객체가 존재할 가능성이나 특정 클래스에 속할 확률을 나타내기도 하며, 일부 모델에서는 예측 박스의 위치 정확도까지 반영한다.
 
 ## Precision, Recall, mAP
+Object Detection에서 예측 박스는 정답 박스와의 IoU가 기준(예: 0.5) 이상이고 클래스가 일치하면 TP(True Positive)로 판정한다. 조건을 만족하지 못한 예측이나 같은 객체를 중복으로 탐지한 결과는 FP(False Positive)이고, 실제 정답 중 탐지하지 못한 것은 FN(False Negative)이다.
 
+Precision은 모델이 탐지한 결과 중 실제 정답인 비율(TP / (TP + FP))이고, Recall은 실제 정답 객체 중 모델이 찾아낸 비율(TP / (TP + FN))이다. Confidence Threshold를 높이면 점수가 낮은 예측이 제외되면서 일반적으로 Precision은 높아지고 Recall은 낮아진다. 반대로 Threshold를 낮추면 더 많은 객체를 탐지해 Recall은 높아지지만, 잘못된 예측도 늘어나 Precision은 낮아질 수 있다.
+
+AP(Average Precision)는 Precision과 Recall의 관계를 나타내는 Precision-Recall 곡선의 아래 면적이다. Confidence Threshold를 바꿔가며 여러 지점의 Precision과 Recall을 계산해 구하며, 값이 클수록 두 지표를 모두 잘 유지한다는 뜻이다. mAP(mean Average Precision)는 클래스별 AP를 평균한 값으로, Object Detection의 성능을 평가할 때 사용한다.
 
 ## NMS
 
