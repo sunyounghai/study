@@ -29,4 +29,10 @@ Precision은 모델이 탐지한 결과 중 실제 정답인 비율(TP / (TP + F
 AP(Average Precision)는 Precision과 Recall의 관계를 나타내는 Precision-Recall 곡선의 아래 면적이다. Confidence Threshold를 바꿔가며 여러 지점의 Precision과 Recall을 계산해 구하며, 값이 클수록 두 지표를 모두 잘 유지한다는 뜻이다. mAP(mean Average Precision)는 클래스별 AP를 평균한 값으로, Object Detection의 성능을 평가할 때 사용한다.
 
 ## NMS
+YOLO, Faster R-CNN 같은 객체 탐지 모델은 이미지 전체에 후보 박스를 촘촘하게 깔고 예측하기 때문에, 하나의 객체에 대해 여러 개의 박스가 나올 수 있다. 이를 그대로 두면 같은 객체를 여러 번 탐지한 것이 되어 평가 과정에서 FP가 늘어난다.
 
+NMS(Non-Maximum Suppression)는 추론 과정에서 중복된 박스를 제거하는 후처리 방법이다. 먼저 Confidence Threshold보다 낮은 박스를 제외하고, 남은 박스를 Confidence Score가 높은 순서로 정렬한다. 이후 가장 높은 점수의 박스를 선택하고, 해당 박스와의 IoU가 설정한 기준값 이상인 박스를 제거한다. 남은 박스가 없을 때까지 이 과정을 반복한다.
+
+다만 서로 다른 객체가 가까이 있거나 겹쳐 있으면 정상적인 탐지 결과까지 제거될 수 있다. IoU 기준값에 따라서도 결과가 달라지는데, 기준값을 낮추면 서로 다른 객체의 박스까지 제거될 수 있고, 높이면 중복 박스가 남을 수 있다.
+
+반면 DETR은 Object Query를 사용하고, 학습 과정에서 정답과 예측을 1:1로 매칭하기 때문에 중복 예측이 줄어든다. 따라서 별도의 NMS 없이도 동작한다.
