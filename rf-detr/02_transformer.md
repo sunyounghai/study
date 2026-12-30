@@ -27,5 +27,10 @@ DETR(DEtection TRansformer)은 CNN과 Transformer를 결합한 물체 검출 모
 학습할 때는 예측 결과와 실제 정답을 Hungarian Matching으로 일대일 매칭해 Loss를 계산한다. 이렇게 각 예측이 서로 다른 정답을 담당하도록 학습하기 때문에 중복 예측을 줄일 수 있고, NMS도 필요하지 않다.
 
 ## Object Query
+Object Query는 DETR의 Decoder에 입력되는 학습 가능한 벡터 N개로, 각각 이미지 속 물체를 찾는 역할을 한다. 이미지에서 직접 추출하는 값이 아니라 모델이 학습하는 파라미터이다.
+
+Decoder에서는 Object Query가 Cross-Attention을 통해 Encoder 출력에서 필요한 정보를 가져온다. Query끼리는 Self-Attention으로 서로 정보를 주고받으며, 이를 통해 각 Query가 서로 다른 물체를 예측하는 데 도움을 준다. 이후 각 Query의 결과는 FFN(Feed Forward Network, 순방향 신경망)을 거쳐 클래스와 박스 좌표로 변환된다.
+
+Query의 개수 N은 한 번에 예측할 수 있는 최대 객체 수를 의미한다. 이미지에 있는 물체가 N개보다 적으면 남는 Query는 실제 물체가 없다는 의미의 No Object로 분류된다.
 
 ## Hungarian Matching
