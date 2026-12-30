@@ -20,6 +20,11 @@ Attention에서는 각 토큰으로부터 Query, Key, Value 세 가지를 만든
 세 가지는 같은 입력 토큰에 서로 다른 학습 가능한 가중치를 곱해 만든다. 한 토큰의 Query를 다른 모든 토큰의 Key와 비교해 유사도를 계산하고, 그 결과를 바탕으로 각 토큰의 Value를 얼마나 반영할지 결정한다.
 
 ## DETR
+DETR(DEtection TRansformer)은 CNN과 Transformer를 결합한 물체 검출 모델이다. 기존 검출 모델은 여러 후보 박스를 만들고, 겹치는 박스를 NMS(Non-Maximum Suppression)로 걸러내는 과정이 필요했다. DETR은 Object Query를 이용해 물체의 위치와 클래스를 직접 예측하며, 별도의 NMS 과정 없이 결과를 출력한다.
+
+먼저 CNN으로 이미지의 특징 맵을 추출하고, 이를 토큰 형태로 만들어 위치 정보와 함께 Transformer Encoder에 입력한다. Decoder에서는 Object Query가 Encoder의 출력을 참고해 각 객체에 대한 정보를 만들고, FFN을 통해 클래스와 박스 좌표를 예측한다.
+
+학습할 때는 예측 결과와 실제 정답을 Hungarian Matching으로 일대일 매칭해 Loss를 계산한다. 이렇게 각 예측이 서로 다른 정답을 담당하도록 학습하기 때문에 중복 예측을 줄일 수 있고, NMS도 필요하지 않다.
 
 ## Object Query
 
